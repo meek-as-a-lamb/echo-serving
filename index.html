@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Echo System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+</head>
+<body>
+    <h1>Echo Serving</h1>
+    <p class="subtitle">Enter requests to create layered sounds from the peer world.</p>
+
+    <p>
+        Request: <input type="text" id="keyword" placeholder="rain, city, birds...">
+        [<button id="addBtn">add layer</button>]
+    </p>
+
+    <div id="error" class="error hidden"></div>
+
+    <div id="floatingAsciiContainer" class="floating-ascii-container"></div>
+
+    <div id="layersContainer" class="hidden">
+        <p><b>Active layers:</b></p>
+        <ul id="layersList"></ul>
+        <p>[<button id="stopBtn">stop all</button>]</p>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

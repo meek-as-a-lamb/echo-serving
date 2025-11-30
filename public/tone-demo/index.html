@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tone.js Audio Processing Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Tone.js Audio Processing Lab</h1>
+    <p>Sources, Effects, and Components Experimentation</p>
+
+
+    <div class="container">
+        <div class="main-content">
+            <!-- 1. AUDIO SOURCE -->
+    <div class="section">
+        <h2>1. Audio Source</h2>
+        <p>Search for audio from Freesound.org or Internet Archive:</p>
+        <input type="text" id="keyword" placeholder="Enter keyword (e.g., 'ocean', 'drums')..." />
+        <br>
+        <button id="searchFreesound">Search Freesound</button>
+        <button id="searchIA">Search Internet Archive</button>
+        <button id="searchAlternating">Alternating Search</button>
+        <br>
+        <p><strong>Status:</strong> <span id="status">waiting...</span></p>
+        <p><strong>Loaded:</strong> <span id="urlDisplay">(none)</span></p>
+    </div>
+
+    <!-- 2. SOURCE TYPE -->
+    <div class="section">
+        <h2>2. Source Type</h2>
+        <label>
+            <input type="radio" name="sourceType" value="player" checked />
+            Player (normal playback)
+        </label>
+
+        <label>
+            <input type="radio" name="sourceType" value="grain" />
+            GrainPlayer (granular synthesis)
+        </label>
+
+        <label>
+            <input type="radio" name="sourceType" value="oscillator" />
+            Oscillator (synthesis)
+        </label>
+
+        <label>
+            <input type="radio" name="sourceType" value="noise" />
+            Noise (white/pink/brown)
+        </label>
+
+        <label>
+            <input type="radio" name="sourceType" value="microphone" />
+            UserMedia (microphone)
+        </label>
+    </div>
+
+    <!-- 3. GRANULAR CONTROLS -->
+    <div class="section" id="grainControls" style="display: none;">
+        <h2>3. Granular Controls (GrainPlayer)</h2>
+        <label>grainSize: <input type="range" id="grainSize" min="0.01" max="0.5" step="0.01" value="0.1" /> <span id="grainSizeVal">0.1</span></label>
+        <br>
+        <label>overlap: <input type="range" id="overlap" min="0" max="0.2" step="0.01" value="0.05" /> <span id="overlapVal">0.05</span></label>
+        <br>
+        <label>drift: <input type="range" id="drift" min="0" max="1" step="0.01" value="0.1" /> <span id="driftVal">0.1</span></label>
+        <br>
+        <label>playbackRate: <input type="range" id="playbackRate" min="0.25" max="2" step="0.05" value="1" /> <span id="playbackRateVal">1.0</span></label>
+        <br>
+        <label><input type="checkbox" id="grainReverse" /> reverse</label>
+        <label><input type="checkbox" id="grainLoop" checked /> loop</label>
+    </div>
+
+    <!-- 4. OSCILLATOR CONTROLS -->
+    <div class="section" id="oscControls" style="display: none;">
+        <h2>4. Oscillator Controls</h2>
+        <label>Type:
+            <select id="oscType">
+                <option value="omni">OmniOscillator</option>
+                <option value="basic">Oscillator</option>
+                <option value="fm">FMOscillator</option>
+                <option value="am">AMOscillator</option>
+            </select>
+        </label>
+
+        <label>Waveform:
+            <select id="oscWaveform">
+                <option value="sine">sine</option>
+                <option value="square">square</option>
+                <option value="sawtooth">sawtooth</option>
+                <option value="triangle">triangle</option>
+            </select>
+        </label>
+
+        <label>Frequency: <input type="number" id="oscFreq" value="440" min="20" max="4000" /> Hz</label>
+    </div>
+
+    <!-- 5. NOISE CONTROLS -->
+    <div class="section" id="noiseControls" style="display: none;">
+        <h2>5. Noise Controls</h2>
+        <label>Type:
+            <select id="noiseType">
+                <option value="white">white</option>
+                <option value="pink">pink</option>
+                <option value="brown">brown</option>
+            </select>
+        </label>
+    </div>
+
+    <!-- 6. EFFECTS CHAIN -->
+    <div class="section">
+        <h2>6. Effects Chain (8 Effects)</h2>
+
+        <label>
+            <input type="checkbox" id="effect-autoFilter" />
+            AutoFilter
+            <span style="font-size: 12px;">
+                freq: <input type="number" id="autoFilter-freq" value="2" min="0.1" max="20" step="0.1" style="width: 50px;" />
+                depth: <input type="number" id="autoFilter-depth" value="0.5" min="0" max="1" step="0.1" style="width: 50px;" />
+            </span>
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="effect-autoPanner" />
+            AutoPanner
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="effect-feedbackDelay" />
+            FeedbackDelay
+            <span style="font-size: 12px;">
+                time: <input type="number" id="feedbackDelay-time" value="0.25" min="0" max="1" step="0.05" style="width: 50px;" />
+            </span>
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="effect-frequencyShifter" />
+            FrequencyShifter
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="effect-pingPongDelay" />
+            PingPongDelay
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="effect-pitchShift" />
+            PitchShift
+            <span style="font-size: 12px;">
+                pitch: <input type="number" id="pitchShift-pitch" value="0" min="-12" max="12" step="1" style="width: 50px;" /> semitones
+            </span>
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="effect-tremolo" />
+            Tremolo
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="effect-vibrato" />
+            Vibrato
+        </label>
+    </div>
+
+    <!-- 7. COMPONENTS -->
+    <div class="section">
+        <h2>7. Components</h2>
+
+        <label>
+            <input type="checkbox" id="comp-filter" />
+            Filter
+            <span style="font-size: 12px;">
+                freq: <input type="number" id="filter-freq" value="1000" min="20" max="20000" step="100" style="width: 60px;" /> Hz
+            </span>
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="comp-compressor" />
+            Compressor
+        </label>
+
+    </div>
+
+    <!-- 8. LFO MODULATION -->
+    <div class="section">
+        <h2>8. LFO Modulation</h2>
+
+        <label>
+            <input type="checkbox" id="lfo-filter" />
+            LFO → Filter Frequency
+            <span style="font-size: 12px;">
+                rate: <input type="number" id="lfo-filter-rate" value="2" min="0.1" max="20" step="0.1" style="width: 50px;" /> Hz
+                min: <input type="number" id="lfo-filter-min" value="200" min="20" max="20000" step="50" style="width: 60px;" />
+                max: <input type="number" id="lfo-filter-max" value="2000" min="20" max="20000" step="100" style="width: 60px;" />
+            </span>
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="lfo-volume" />
+            LFO → Volume
+            <span style="font-size: 12px;">
+                rate: <input type="number" id="lfo-volume-rate" value="4" min="0.1" max="20" step="0.1" style="width: 50px;" /> Hz
+            </span>
+        </label>
+
+
+        <label>
+            <input type="checkbox" id="lfo-panner" />
+            LFO → Panner
+            <span style="font-size: 12px;">
+                rate: <input type="number" id="lfo-panner-rate" value="0.5" min="0.1" max="20" step="0.1" style="width: 50px;" /> Hz
+            </span>
+        </label>
+    </div>
+        </div><!-- end main-content -->
+
+        <div class="sidebar">
+            <!-- CONTROLS -->
+            <div class="section">
+                <h2>Controls</h2>
+                <button id="play">▶ Play</button>
+                <button id="stop">■ Stop</button>
+                <button id="randomize">🎲 Randomize All</button>
+            </div>
+
+            <!-- VISUALIZATION -->
+            <div class="section">
+                <h2>Waveform Visualization</h2>
+                <canvas id="waveformCanvas" width="400" height="100" style="border: 1px solid #000000; background: #ffffff;"></canvas>
+            </div>
+        </div><!-- end sidebar -->
+    </div><!-- end container -->
+
+    <hr>
+    <p><small>Standalone Tone.js experimentation lab. Open index.html in browser to use.</small></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+    <script src="audioSources.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        // Update slider value displays
+        document.getElementById('grainSize').addEventListener('input', (e) => {
+            document.getElementById('grainSizeVal').textContent = e.target.value;
+        });
+        document.getElementById('overlap').addEventListener('input', (e) => {
+            document.getElementById('overlapVal').textContent = e.target.value;
+        });
+        document.getElementById('drift').addEventListener('input', (e) => {
+            document.getElementById('driftVal').textContent = e.target.value;
+        });
+        document.getElementById('playbackRate').addEventListener('input', (e) => {
+            document.getElementById('playbackRateVal').textContent = e.target.value;
+        });
+    </script>
+</body>
+</html>

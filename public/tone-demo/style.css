@@ -1,0 +1,108 @@
+/* 1990s Academic Website Aesthetic */
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #ffffff;
+    color: #000000;
+    margin: 40px;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+
+.section {
+    margin-bottom: 30px;
+}
+
+/* Form elements */
+select, input[type="text"] {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14px;
+    padding: 4px;
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+input[type="text"] {
+    width: 300px;
+}
+
+button {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14px;
+    color: #0000EE;
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    margin-right: 15px;
+}
+
+button:hover {
+    color: #551A8B;
+}
+
+button:active {
+    color: #FF0000;
+}
+
+/* Checkbox labels */
+label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Pre-formatted text for parameters */
+pre {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    background-color: #f5f5f5;
+    border: 1px solid #cccccc;
+    padding: 10px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+p {
+    margin: 10px 0;
+}
+
+small {
+    font-size: 12px;
+    color: #666666;
+}
+
+/* Two-column layout */
+.container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar {
+    width: 450px;
+    flex-shrink: 0;
+}
